@@ -184,14 +184,17 @@ function shuffleBag() {
 
 function nextFromBag() {
   if (!bag || bag.length === 0) bag = shuffleBag();
-  return PIECES[bag.pop()];
+  const pieceName = bag.pop();
+  const piece = PIECES[pieceName];
+  return { ...piece, pieceName };
 }
 
-function newPiece(type) {
-  const shape = type.shape.map(r => [...r]);
+function newPiece(pieceName) {
+  const piece = PIECES[pieceName];
+  const shape = piece.shape.map(r => [...r]);
   return {
     shape,
-    color: type.color,
+    color: piece.color,
     x: Math.floor((COLS - shape[0].length) / 2),
     y: 0,
   };
@@ -362,7 +365,7 @@ function startGame() {
   levelEl.textContent = '1';
   bag = shuffleBag();
   next = nextFromBag();
-  current = newPiece(next);
+  current = newPiece(next.pieceName);
   lastDrop = performance.now();
   overlay.classList.remove('active');
   if (animFrame) cancelAnimationFrame(animFrame);
