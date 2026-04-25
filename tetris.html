@@ -229,7 +229,8 @@ function lock() {
       grid[y][x] = current.color;
     }
   clearLines();
-  current = newPiece(next);
+  next = nextFromBag();
+  current = newPiece(next.pieceName);
   if (!valid(current.shape, current.x, current.y)) endGame();
 }
 
@@ -365,6 +366,7 @@ function startGame() {
   levelEl.textContent = '1';
   bag = shuffleBag();
   next = nextFromBag();
+  drawNext();
   current = newPiece(next.pieceName);
   lastDrop = performance.now();
   overlay.classList.remove('active');
