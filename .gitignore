@@ -1,1 +1,22 @@
-.superpowers/
+# Ignore environment files
+*.env
+
+# Node modules (if any)
+node_modules/
+
+# Python virtual environments
+venv/
+.env.local
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
